@@ -5,7 +5,7 @@
 export const CONTACT_EMAIL = 'contact.admeliora.ai@gmail.com';
 
 export const INSTAGRAM_URL =
-  'https://www.instagram.com/admeliora.ai?igsh=MXg3OWxsYWVyeG41eQ==';
+  'https://www.instagram.com/admeliora.ai';
 
 export const LINKEDIN_URL = 'https://www.linkedin.com/company/admeliora-ai';
 

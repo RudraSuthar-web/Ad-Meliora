@@ -1,6 +1,5 @@
 'use client';
 import React, { useState, useEffect } from 'react';
-import Link from 'next/link';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
 import Footer from '../components/footer';
@@ -430,104 +429,75 @@ const StarburstBadge = ({ className = 'relative' }) => {
   );
 };
 
-/* ─── Mini Client UI Previews (swap for real screenshots later) ─── */
-const ThrillHikersPreview = () => (
-  <div className="relative flex-1 bg-white overflow-hidden flex flex-col">
-    {/* Mountain hero banner */}
-    <div className="relative flex-1 min-h-[175px] bg-gradient-to-b from-slate-400 via-slate-500 to-slate-800 p-4 flex flex-col justify-between overflow-hidden">
-      {/* Stylized mountain silhouettes */}
-      <svg viewBox="0 0 400 220" preserveAspectRatio="none" className="absolute inset-0 w-full h-full" aria-hidden="true">
-        <defs>
-          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#94a3b8" />
-            <stop offset="100%" stopColor="#cbd5e1" />
-          </linearGradient>
-        </defs>
-        <rect width="400" height="220" fill="url(#sky)" />
-        <polygon points="0,220 75,85 155,190 225,55 320,175 400,70 400,220" fill="#475569" />
-        <polygon points="225,55 190,115 215,112 225,130 245,108 265,118" fill="#f8fafc" opacity="0.9" />
-        <polygon points="75,85 52,132 70,126 84,142 102,126" fill="#f8fafc" opacity="0.85" />
-        <polygon points="0,220 130,145 270,220" fill="#334155" />
-        <polygon points="180,220 315,135 400,190 400,220" fill="#1e293b" />
-        <circle cx="295" cy="145" r="7" fill="#ea580c" />
-      </svg>
-      <div className="relative z-10 max-w-[65%]">
-        <p className="font-brut font-extrabold text-xl md:text-2xl leading-[0.95] text-ink">
-          ASCEND
-          <br />
-          EVERYTHING.
-        </p>
-        <span className="inline-block mt-2 bg-orange-500 text-white text-[9px] font-bold uppercase px-2 py-0.5 rounded-sm">
-          Shop the Peaks
-        </span>
-      </div>
-      {/* Vertical right accent stripe */}
-      <div className="absolute right-0 top-0 bottom-0 w-7 bg-orange-500/90 flex items-center justify-center">
-        <span className="text-[8px] font-bold tracking-widest text-white uppercase -rotate-90 whitespace-nowrap">
-          SEASON // PEAK 23
-        </span>
-      </div>
-    </div>
-    {/* Product row mock */}
-    <div className="grid grid-cols-4 gap-2 p-2.5 bg-white border-t border-ink/15">
-      <div className="bg-slate-900 rounded-sm p-1.5 flex flex-col justify-end h-16">
-        <span className="text-[7px] font-bold text-orange-400 leading-tight uppercase">
-          Alpine
-          <br />
-          Essentials
-        </span>
-      </div>
-      {['bg-orange-500', 'bg-slate-800', 'bg-stone-700'].map((c, idx) => (
-        <div key={idx} className="bg-stone-100 rounded-sm p-1 flex flex-col items-center justify-between h-16">
-          <div className={`w-6 h-8 ${c} rounded-sm mt-1`} />
-          <div className="w-full h-1 bg-ink/20 rounded-full" />
-        </div>
-      ))}
-    </div>
+/* ─── Client Project Image Preview ─── */
+const ProjectImagePreview = ({ src, alt }) => (
+  <div className="relative flex-1 min-h-[160px] bg-white overflow-hidden">
+    <Image
+      src={src}
+      alt={alt}
+      fill
+      sizes="(max-width: 768px) 100vw, 33vw"
+      className="object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
+    />
   </div>
 );
 
-const ClayGlazePreview = () => (
-  <div className="relative flex-1 min-h-[140px] bg-gradient-to-br from-[#EFE6DA] via-[#E5D7C6] to-[#D4BDA4] p-4 flex items-center justify-between gap-3 overflow-hidden">
-    <div className="flex-1 min-w-0">
-      <p className="text-[8px] font-bold tracking-widest uppercase text-stone-600">Ad Meliora —</p>
-      <p className="font-body text-sm md:text-base font-bold text-stone-800 leading-tight">
-        CERAMIC STUDIO
-      </p>
-      <div className="mt-2.5 bg-[#A37B5C]/90 rounded-sm p-2 flex items-end justify-around h-16">
-        <div className="w-4 h-8 rounded-t-full bg-[#E9DDD0]" />
-        <div className="w-5 h-10 rounded-t-full bg-[#C28258]" />
-        <div className="w-3.5 h-7 rounded-t-full bg-[#8D5538]" />
-        <div className="w-4 h-9 rounded-t-full bg-[#DFCFC0]" />
-      </div>
-    </div>
-    <div className="w-16 h-full hidden sm:flex flex-col items-center justify-center gap-1.5 opacity-90 flex-shrink-0">
-      <div className="w-11 h-11 rounded-full bg-[#B76E4A] border border-stone-700/20 shadow-inner" />
-      <div className="w-12 h-3 rounded-full bg-[#E4D5C7]" />
-    </div>
-  </div>
-);
+const PROJECTS = {
+  tableos: {
+    title: 'Restaurant Management System',
+    tag: 'Restaurant Management',
+    src: '/clients/tableos.jpg',
+    alt: 'TableOS Restaurant Management System dashboard',
+    desc: 'Real-time command center tracking live revenue, incoming orders, interactive floor heat-map, inventory alerts, and AI operations insights.',
+  },
+  studioPortal: {
+    title: 'Studio Portal',
+    tag: 'Architect Portal',
+    src: '/clients/studio-portal.jpg',
+    alt: 'Studio Portal Architect dashboard',
+    desc: 'Design admin portal for architecture teams with portfolio health tracking, material palettes, stage flows, and live activity feeds.',
+  },
+  societySystem: {
+    title: 'Society Management System',
+    tag: 'CHS Portal',
+    src: '/clients/parthbhoomi.jpg',
+    alt: 'Society Management System CHS Maintenance dashboard',
+    desc: 'Annual maintenance payment matrix and billing register for housing societies with unit-level tracking and instant print reports.',
+  },
+  adhyatmaTravels: {
+    title: 'Adhyatma Travels',
+    tag: 'Travel Platform',
+    src: '/clients/adhyatma-travels.jpg',
+    alt: 'Adhyatma Travels website',
+    desc: 'Curated spiritual and adventure travel discovery platform with category filters, trek cards, and journey planning flows.',
+  },
+};
 
-const ProjectCard = ({ tag, title, children, tall = false, className = '' }) => (
-  <div className={`brut-card overflow-hidden flex flex-col ${tall ? 'h-full' : ''} ${className}`}>
-    <div className="flex items-center justify-between gap-2 px-3 py-2 border-b-[2.5px] border-ink bg-white">
+const ProjectCard = ({ project, onOpen, tall = false, className = '' }) => (
+  <button
+    type="button"
+    onClick={() => onOpen(project)}
+    aria-label={`Preview ${project.title}`}
+    className={`brut-card group overflow-hidden flex flex-col w-full text-left cursor-pointer focus:outline-none focus:ring-2 focus:ring-brut-cyan ${tall ? 'h-full' : ''} ${className}`}
+  >
+    <div className="flex items-center justify-between gap-2 px-3 py-2 border-b-[2.5px] border-ink bg-white flex-shrink-0 w-full">
       <span className="text-[9px] font-extrabold uppercase tracking-wide text-primary-teal truncate">
         Selected work — no fluff, just numbers
       </span>
       <span className="bg-brut-cyan-bright text-ink border-2 border-ink rounded px-1.5 py-0.5 text-[9px] font-extrabold uppercase whitespace-nowrap">
-        {tag}
+        {project.tag}
       </span>
     </div>
-    {children}
-    <div className="flex items-center justify-between px-4 py-3 border-t-[2.5px] border-ink bg-white">
-      <h3 className="font-brut font-extrabold uppercase text-base md:text-lg text-ink tracking-tight">
-        {title}
+    <ProjectImagePreview src={project.src} alt={project.alt} />
+    <div className="flex items-center justify-between px-4 py-2.5 border-t-[2.5px] border-ink bg-white flex-shrink-0 w-full gap-2">
+      <h3 className="font-brut font-extrabold uppercase text-base md:text-lg text-ink tracking-tight truncate">
+        {project.title}
       </h3>
-      <span className="w-9 h-9 rounded-full border-2 border-ink bg-[#FBF3E4] shadow-[2px_2px_0_#141414] flex items-center justify-center text-lg font-bold flex-shrink-0">
+      <span className="w-8 h-8 rounded-full border-2 border-ink bg-[#FBF3E4] shadow-[2px_2px_0_#141414] flex items-center justify-center text-base font-bold flex-shrink-0 transition-colors group-hover:bg-brut-cyan">
         ↗
       </span>
     </div>
-  </div>
+  </button>
 );
 
 /* ─── Helpers ─────────────────────────────────────────── */
@@ -558,16 +528,27 @@ const SocialIconLink = ({ type, href, label }) => (
 
 export default function Page() {
   const [activeModal, setActiveModal] = useState(null);
+  const [selectedProject, setSelectedProject] = useState(null);
 
   useEffect(() => {
     const onOpenModal = (e) => {
       if (e?.detail === 'start-project' || e?.detail === 'book-call') {
+        setSelectedProject(null);
         setActiveModal(e.detail);
       }
     };
     window.addEventListener('admeliora:modal', onOpenModal);
     return () => window.removeEventListener('admeliora:modal', onOpenModal);
   }, []);
+
+  useEffect(() => {
+    if (!selectedProject) return;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setSelectedProject(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [selectedProject]);
 
   return (
     <main className="brut-page overflow-x-hidden relative">
@@ -713,33 +694,25 @@ export default function Page() {
             </h2>
           </FadeUp>
 
-          <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+          <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch md:h-[520px] lg:h-[560px]">
             {/* Left tall card */}
-            <FadeUp delay={0.05} className="h-full">
-              <ProjectCard tag="E-Commerce" title="Thrill Hikers" tall>
-                <ThrillHikersPreview />
-              </ProjectCard>
+            <FadeUp delay={0.05} className="h-[340px] md:h-full">
+              <ProjectCard project={PROJECTS.tableos} onOpen={setSelectedProject} tall />
             </FadeUp>
 
             {/* Middle stacked pair */}
-            <div className="flex flex-col gap-6 h-full">
-              <FadeUp delay={0.1} className="flex-1 flex flex-col">
-                <ProjectCard tag="DTC Artisan" title="Clay & Glaze" tall>
-                  <ClayGlazePreview />
-                </ProjectCard>
+            <div className="flex flex-col gap-6 h-full min-h-0">
+              <FadeUp delay={0.1} className="flex-1 flex flex-col min-h-[260px] md:min-h-0">
+                <ProjectCard project={PROJECTS.studioPortal} onOpen={setSelectedProject} tall />
               </FadeUp>
-              <FadeUp delay={0.15} className="flex-1 flex flex-col">
-                <ProjectCard tag="DTC Artisan" title="Clay & Glaze" tall>
-                  <ClayGlazePreview />
-                </ProjectCard>
+              <FadeUp delay={0.15} className="flex-1 flex flex-col min-h-[260px] md:min-h-0">
+                <ProjectCard project={PROJECTS.societySystem} onOpen={setSelectedProject} tall />
               </FadeUp>
             </div>
 
             {/* Right tall card */}
-            <FadeUp delay={0.2} className="h-full">
-              <ProjectCard tag="E-Commerce" title="Thrill Hikers" tall>
-                <ThrillHikersPreview />
-              </ProjectCard>
+            <FadeUp delay={0.2} className="h-[340px] md:h-full">
+              <ProjectCard project={PROJECTS.adhyatmaTravels} onOpen={setSelectedProject} tall />
             </FadeUp>
           </div>
         </section>
@@ -945,6 +918,64 @@ export default function Page() {
       </div>
 
       <Footer />
+
+      {/* ── Project Preview Modal ── */}
+      {selectedProject && (
+        <div
+          className="fixed inset-0 z-[100] bg-ink/60 backdrop-blur-xs flex items-center justify-center p-4"
+          onClick={() => setSelectedProject(null)}
+        >
+          <div
+            className="brut-card w-full max-w-4xl overflow-hidden bg-white max-h-[92vh] flex flex-col"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between gap-3 px-5 py-3.5 border-b-[2.5px] border-ink bg-white flex-shrink-0">
+              <div className="flex items-center gap-3 min-w-0">
+                <span className="bg-brut-cyan-bright text-ink border-2 border-ink rounded px-2 py-0.5 text-[10px] font-brut font-extrabold uppercase whitespace-nowrap">
+                  {selectedProject.tag}
+                </span>
+                <h3 className="font-brut font-extrabold uppercase text-lg md:text-xl text-ink truncate">
+                  {selectedProject.title}
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setSelectedProject(null)}
+                aria-label="Close project preview"
+                className="w-9 h-9 rounded-full border-2 border-ink bg-white flex items-center justify-center text-ink hover:bg-brut-cyan transition-colors flex-shrink-0"
+              >
+                <span className="material-symbols-outlined text-lg">close</span>
+              </button>
+            </div>
+
+            <div className="relative w-full aspect-[16/10] bg-stone-100 overflow-hidden flex-shrink min-h-0">
+              <Image
+                src={selectedProject.src}
+                alt={selectedProject.alt}
+                fill
+                sizes="(max-width: 1024px) 95vw, 896px"
+                className="object-contain"
+              />
+            </div>
+
+            <div className="px-5 py-4 border-t-[2.5px] border-ink bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-4 flex-shrink-0">
+              <p className="font-body text-xs sm:text-sm font-semibold text-ink/85 max-w-xl">
+                {selectedProject.desc}
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setSelectedProject(null);
+                  setActiveModal('start-project');
+                }}
+                className="brut-btn-rect bg-brut-cyan-bright text-ink text-xs uppercase px-5 py-3 whitespace-nowrap flex-shrink-0"
+              >
+                Build Something Like This
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </main>
   );
 }

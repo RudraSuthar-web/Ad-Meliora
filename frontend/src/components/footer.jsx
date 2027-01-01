@@ -1,12 +1,6 @@
 'use client';
 import React from 'react';
-
-const SOCIALS = [
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/company/admeliora-ai' },
-  { label: 'Instagram', href: 'https://www.instagram.com/admeliora.ai?igsh=MXg3OWxsYWVyeG41eQ==' },
-  { label: 'X', href: 'https://x.com/admeliora_ai' },
-  { label: 'YouTube', href: 'https://youtube.com/@admeliora_ai?si=3ifFUOiEppsogmlo' },
-];
+import { FOOTER_SOCIALS } from '../lib/contact';
 
 export default function Footer() {
   return (
@@ -26,7 +20,7 @@ export default function Footer() {
 
         <div className="flex flex-col md:items-end gap-3">
           <div className="flex flex-wrap gap-2.5">
-            {SOCIALS.map((s) => (
+            {FOOTER_SOCIALS.map((s) => (
               <a
                 key={s.label}
                 href={s.href}
