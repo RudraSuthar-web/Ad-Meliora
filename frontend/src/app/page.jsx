@@ -92,21 +92,21 @@ const SERVICES = [
 const STEPS = [
   {
     n: 1,
-    title: 'BRIEF',
-    bubble: 'Got it!',
-    desc: 'Tell us what you need. One quick message or call is enough to get moving. No 20-page scoping docs.',
+    title: 'CONSULT',
+    bubble: 'Understood!',
+    desc: 'We listen first. You tell us the problem, and we figure out what\'s worth automating.',
   },
   {
     n: 2,
-    title: 'BUILD',
+    title: 'ARCHITECT',
     bubble: 'Building...',
-    desc: 'Design, code, and AI wired together — with transparent staging links and live Loom updates along the way.',
+    desc: 'We design and build the AI or automation around your workflow, with staging links and live updates along the way.',
   },
   {
     n: 3,
-    title: 'LAUNCH',
-    bubble: 'We did it!',
-    desc: 'You go live with zero headaches. We stick around for post-launch speed tuning, conversions, and maintenance.',
+    title: 'DEPLOY',
+    bubble: 'Live Now!',
+    desc: 'We launch it, train your team, and keep checking that it works as per your requirements.',
   },
 ];
 
@@ -114,7 +114,7 @@ const TEAM = [
   {
     initials: 'AG',
     name: 'ANGEL GOR',
-    role: 'Creative Director & Conversion Design',
+    role: 'Founder | Product Designer',
     tilt: 'md:-rotate-[2.5deg] hover:rotate-0',
     instagram: 'https://www.instagram.com/its.angelgor',
     linkedin: 'https://www.linkedin.com/in/angel-gor/',
@@ -122,7 +122,7 @@ const TEAM = [
   {
     initials: 'DM',
     name: 'DHAIRYA MEHTA',
-    role: 'AI Systems & Automation Lead',
+    role: 'Co Founder | Forward Deployed Engineer',
     tilt: 'md:-rotate-[2.5deg] hover:rotate-0',
     instagram: 'https://www.instagram.com/dhairya.tech',
     linkedin: 'https://www.linkedin.com/in/dhairya--mehta/',
@@ -130,7 +130,7 @@ const TEAM = [
   {
     initials: 'RS',
     name: 'RUDRA SUTHAR',
-    role: 'Frontend & Product Engineering',
+    role: 'Founding AI Engineer',
     tilt: 'md:-rotate-[1.5deg] hover:rotate-0',
     instagram: 'https://www.instagram.com/rudra.suthar_official',
     linkedin: 'https://www.linkedin.com/in/rudra-suthar-a77878316/',
@@ -138,7 +138,7 @@ const TEAM = [
   {
     initials: 'HM',
     name: 'HARDIK MANIYAR',
-    role: 'Full-Stack & AI Architecture',
+    role: 'Frontend Devloper',
     tilt: 'md:-rotate-[0.5deg] hover:rotate-0',
     instagram: 'https://www.instagram.com/hardik_m1n9y1r',
     linkedin: 'https://www.linkedin.com/in/hardik-maniyar-319bb7326/',
@@ -579,7 +579,7 @@ export default function Page() {
 
       <div className="relative z-10 max-w-[1680px] mx-auto px-5 md:px-8 lg:px-10">
         {/* ── Hero ── */}
-        <section className="relative pt-28 md:pt-32 pb-14 md:pb-16 grid md:grid-cols-2 gap-8 items-center min-h-[600px]">
+        <section className="relative pt-28 md:pt-30 pb-14 md:pb-16 grid md:grid-cols-2 gap-8 items-center min-h-[600px]">
           <Sparkle className="w-5 h-5 absolute top-24 left-[44%] z-10 pointer-events-none" fill="#FFFFFF" />
           <Sparkle className="w-4 h-4 absolute top-40 right-6 z-10 pointer-events-none" fill="#19C4EB" />
           <Sparkle className="w-6 h-6 absolute bottom-16 left-[42%] z-10 pointer-events-none" fill="#FFE055" />
@@ -709,7 +709,7 @@ export default function Page() {
           <Sparkle className="w-6 h-6 absolute bottom-6 right-1/3 pointer-events-none" fill="#FFFFFF" />
           <FadeUp>
             <h2 className="font-display text-4xl md:text-5xl text-ink leading-none">
-              what we did for clients
+              what we do for clients
             </h2>
           </FadeUp>
 
