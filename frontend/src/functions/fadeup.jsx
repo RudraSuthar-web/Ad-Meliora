@@ -1,6 +1,5 @@
 import { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
-import Footer from '../components/footer';
 
 /* ── Reusable fade-up animation wrapper ── */
 export  function FadeUp({ children, delay = 0, className = '' }) {
